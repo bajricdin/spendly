@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
@@ -33,6 +34,7 @@ const FILTERS: { value: Filter; label: string }[] = [
 // The first screen of the app (index = home). Shows all transactions.
 export default function HomeScreen() {
   const theme = useTheme();
+  const router = useRouter(); // lets us open other screens from code
   const insets = useSafeAreaInsets(); // space taken by the notch / home indicator
 
   const [transactions, setTransactions] = useState<Transaction[]>([]);
@@ -133,6 +135,8 @@ export default function HomeScreen() {
         <TransactionCard
           transaction={item}
           style={{ width: cardWidth }}
+          // open the details screen of this transaction, e.g. /transaction/2
+          onPress={() => router.push(`/transaction/${item.id}`)}
           onLongPress={() => confirmDelete(item)}
         />
       )}
