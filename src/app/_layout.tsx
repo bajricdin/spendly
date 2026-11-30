@@ -34,6 +34,8 @@ export default function RootLayout() {
           }}
         />
         <Stack.Screen name="about" options={{ title: 'About' }} />
+        {/* empty title here; the details screen sets the transaction's name itself */}
+        <Stack.Screen name="transaction/[id]" options={{ title: '' }} />
       </Stack>
     </>
   );
