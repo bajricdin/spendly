@@ -1,4 +1,6 @@
+import type { ReactNode } from 'react';
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FontSize, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import type { Transaction } from '@/types';
@@ -6,26 +8,27 @@ import { formatAmount } from '@/utils/format';
 
 type TransactionDetailsProps = {
   transaction: Transaction;
+  children?: ReactNode; // anything placed between <TransactionDetails> and </TransactionDetails>
 };
 
-// Shows every field of one transaction. In Week 7 this becomes its own screen.
-export default function TransactionDetails({ transaction }: TransactionDetailsProps) {
+// Shows every field of one transaction. Used by the details screen.
+export default function TransactionDetails({ transaction, children }: TransactionDetailsProps) {
   const theme = useTheme();
+  const insets = useSafeAreaInsets();
   const isIncome = transaction.type === 'income';
 
   // The label/value rows are all the same shape, so we list them as data.
-  // Optional fields (note) are only added when they have a value.
+  // ?? means: use the note, or this text when there is no note.
   const rows = [
     { label: 'Type', value: isIncome ? 'Income' : 'Expense' },
     { label: 'Category', value: transaction.category },
     { label: 'Date', value: transaction.date },
+    { label: 'Note', value: transaction.note ?? 'No note for this transaction.' },
   ];
-  if (transaction.note) {
-    rows.push({ label: 'Note', value: transaction.note });
-  }
 
   return (
-    <ScrollView contentContainerStyle={styles.scroll}>
+    // extra bottom padding keeps the end of the screen above the home indicator
+    <ScrollView contentContainerStyle={[styles.scroll, { paddingBottom: Spacing.md + insets.bottom }]}>
       {/* on tablets the content stops at 600 wide and sits in the middle */}
       <View style={styles.content}>
         {transaction.receiptUrl ? (
@@ -44,6 +47,8 @@ export default function TransactionDetails({ transaction }: TransactionDetailsPr
             <Text style={[styles.value, { color: theme.text }]}>{row.value}</Text>
           </View>
         ))}
+
+        {children}
       </View>
     </ScrollView>
   );
