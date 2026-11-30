@@ -1,6 +1,8 @@
-import { useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams } from 'expo-router';
 import { StyleSheet, Text } from 'react-native';
-import { Spacing } from '@/constants/theme';
+import EmptyState from '@/components/EmptyState';
+import { FontSize, Spacing } from '@/constants/theme';
+import { getTransaction } from '@/data/api';
 import { useTheme } from '@/hooks/use-theme';
 
 // [id] in the file name = a DYNAMIC route: /transaction/1, /transaction/2 ...
@@ -10,10 +12,21 @@ export default function TransactionDetailsScreen() {
 
   // read the [id] part of the address; route parameters are always strings
   const { id } = useLocalSearchParams<{ id: string }>();
+  const transaction = getTransaction(id);
 
-  return <Text style={[styles.text, { color: theme.text }]}>Details of transaction {id}</Text>;
+  // No transaction with this id (e.g. /transaction/99): show a message, not a crash.
+  if (!transaction) {
+    return (
+      <>
+        <Stack.Screen options={{ title: 'Not found' }} />
+        <EmptyState title="Transaction not found" message="It may have been deleted." />
+      </>
+    );
+  }
+
+  return <Text style={[styles.title, { color: theme.text }]}>{transaction.title}</Text>;
 }
 
 const styles = StyleSheet.create({
-  text: { padding: Spacing.md },
+  title: { padding: Spacing.md, fontSize: FontSize.title, fontWeight: 'bold' },
 });

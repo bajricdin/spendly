@@ -14,3 +14,9 @@ export async function fetchTransactions(options: { fail?: boolean } = {}): Promi
   if (options.fail) throw new Error('Could not load transactions');
   return transactions;
 }
+
+// Finds one transaction by its id, or returns undefined when there is none.
+// Ids are strings ('1', '2'...), and so are route parameters, so we compare strings.
+export function getTransaction(id: string): Transaction | undefined {
+  return transactions.find((t) => t.id === id);
+}
