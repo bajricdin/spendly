@@ -29,7 +29,8 @@ Then scan the QR code with the Expo Go app on your phone.
 - [x] Pull to refresh
 - [x] Filter by income or expenses
 - [x] Delete a transaction with a long press
-- [ ] Transaction details screen
+- [x] Transaction details screen (opened from the list)
+- [x] About screen and a not-found screen
 - [ ] Tabs and a modal
 - [ ] Add and edit transactions with validation
 - [ ] Monthly budget and statistics
