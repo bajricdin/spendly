@@ -1,11 +1,17 @@
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { Pressable, StyleSheet, Text } from 'react-native';
 import EmptyState from '@/components/EmptyState';
 import TransactionDetails from '@/components/TransactionDetails';
+import { Radius, Spacing } from '@/constants/theme';
 import { getTransaction } from '@/data/api';
+import { useTheme } from '@/hooks/use-theme';
 
 // [id] in the file name = a DYNAMIC route: /transaction/1, /transaction/2 ...
 // all open this same screen, each with a different id.
 export default function TransactionDetailsScreen() {
+  const theme = useTheme();
+  const router = useRouter();
+
   // read the [id] part of the address; route parameters are always strings
   const { id } = useLocalSearchParams<{ id: string }>();
   const transaction = getTransaction(id);
@@ -20,11 +26,34 @@ export default function TransactionDetailsScreen() {
     );
   }
 
+  // If the screen was opened directly (no history), there is nothing to go back to,
+  // so we replace it with the list instead.
+  function goBack() {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace('/');
+    }
+  }
+
   return (
     <>
       {/* sets the header title of THIS screen to the transaction's name */}
       <Stack.Screen options={{ title: transaction.title }} />
-      <TransactionDetails transaction={transaction} />
+      <TransactionDetails transaction={transaction}>
+        <Pressable onPress={goBack} style={[styles.button, { backgroundColor: theme.primary }]}>
+          <Text style={{ color: theme.onPrimary, fontWeight: 'bold' }}>Back to the list</Text>
+        </Pressable>
+      </TransactionDetails>
     </>
   );
 }
+
+const styles = StyleSheet.create({
+  button: {
+    marginTop: Spacing.md,
+    paddingVertical: Spacing.sm,
+    borderRadius: Radius.md,
+    alignItems: 'center',
+  },
+});
