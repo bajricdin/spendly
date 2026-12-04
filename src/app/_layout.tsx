@@ -1,3 +1,17 @@
+/*
+  Navigator tree of Spendly:
+
+  Root Stack (this file)
+  ├── (tabs)  – native tab bar, no header of its own
+  │   ├── (transactions)  – Stack
+  │   │   ├── index               "/"                   list of transactions
+  │   │   └── transaction/[id]    "/transaction/2"      details of one transaction
+  │   └── stats  – Stack
+  │       └── index               "/stats"              statistics
+  ├── about               "/about"             covers the tabs
+  ├── new-transaction     "/new-transaction"   MODAL, slides up over the tabs
+  └── +not-found          any unknown address
+*/
 import { Link, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { FontSize } from '@/constants/theme';
