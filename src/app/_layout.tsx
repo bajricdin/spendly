@@ -16,6 +16,11 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useHeaderOptions } from '@/hooks/use-header-options';
 
+// When the app is opened directly on e.g. /new-transaction, put the tabs underneath it.
+export const unstable_settings = {
+  anchor: '(tabs)',
+};
+
 // The root layout wraps every screen.
 export default function RootLayout() {
   const headerOptions = useHeaderOptions();

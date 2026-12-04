@@ -3,6 +3,11 @@ import { FontSize } from '@/constants/theme';
 import { useHeaderOptions } from '@/hooks/use-header-options';
 import { useTheme } from '@/hooks/use-theme';
 
+// When /transaction/2 is opened directly, put the list underneath it, so "back" works.
+export const unstable_settings = {
+  anchor: 'index',
+};
+
 // The Stack inside the Transactions tab: the list and the details screen.
 export default function TransactionsLayout() {
   const theme = useTheme();
