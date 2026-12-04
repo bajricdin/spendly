@@ -1,0 +1,29 @@
+import { Link, Stack } from 'expo-router';
+import { FontSize } from '@/constants/theme';
+import { useHeaderOptions } from '@/hooks/use-header-options';
+import { useTheme } from '@/hooks/use-theme';
+
+// The Stack inside the Transactions tab: the list and the details screen.
+export default function TransactionsLayout() {
+  const theme = useTheme();
+  const headerOptions = useHeaderOptions();
+  const linkStyle = { color: theme.primary, fontSize: FontSize.body };
+
+  return (
+    <Stack screenOptions={headerOptions}>
+      <Stack.Screen
+        name="index"
+        options={{
+          title: 'Transactions',
+          headerRight: () => (
+            <Link href="/about" style={linkStyle}>
+              About
+            </Link>
+          ),
+        }}
+      />
+      {/* empty title here; the details screen sets the transaction's name itself */}
+      <Stack.Screen name="transaction/[id]" options={{ title: '' }} />
+    </Stack>
+  );
+}
