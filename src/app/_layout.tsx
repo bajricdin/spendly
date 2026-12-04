@@ -28,6 +28,11 @@ export default function RootLayout() {
         {/* the tabs have their own headers inside, so no header here (else we'd see two) */}
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="about" options={{ title: 'About' }} />
+        {/* presentation: 'modal' = slides up from the bottom, over the tab bar */}
+        <Stack.Screen
+          name="new-transaction"
+          options={{ presentation: 'modal', title: 'New transaction' }}
+        />
       </Stack>
     </>
   );

@@ -15,9 +15,15 @@ export default function TransactionsLayout() {
         name="index"
         options={{
           title: 'Transactions',
-          headerRight: () => (
+          headerLeft: () => (
             <Link href="/about" style={linkStyle}>
               About
+            </Link>
+          ),
+          // opens the modal screen
+          headerRight: () => (
+            <Link href="/new-transaction" style={linkStyle}>
+              Add
             </Link>
           ),
         }}
