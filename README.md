@@ -44,7 +44,7 @@ Then scan the QR code with the Expo Go app on your phone.
 - [x] About screen and a not-found screen
 - [x] Tabs (Transactions and Statistics) and an Add modal
 - [x] Spending by category and biggest expense
-- [ ] Add and edit transactions with validation
+- [x] Add and edit transactions with validation
 - [ ] Monthly budget and statistics
 - [ ] Settings saved on the device (currency, budget)
 - [ ] Receipt photo from the gallery and haptic feedback
