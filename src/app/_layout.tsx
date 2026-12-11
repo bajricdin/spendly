@@ -10,6 +10,7 @@
   │       └── index               "/stats"              statistics
   ├── about               "/about"             covers the tabs
   ├── new-transaction     "/new-transaction"   MODAL, slides up over the tabs
+  ├── edit-transaction/[id]  "/edit-transaction/2"  MODAL, same form filled in
   └── +not-found          any unknown address
 */
 import { Stack } from 'expo-router';
@@ -37,6 +38,10 @@ export default function RootLayout() {
         <Stack.Screen
           name="new-transaction"
           options={{ presentation: 'modal', title: 'New transaction' }}
+        />
+        <Stack.Screen
+          name="edit-transaction/[id]"
+          options={{ presentation: 'modal', title: 'Edit transaction' }}
         />
       </Stack>
     </>
