@@ -1,6 +1,7 @@
 import { Stack, useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import {
+  KeyboardAvoidingView,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -9,6 +10,7 @@ import {
   View,
 } from 'react-native';
 import type { TextInputInstance } from 'react-native';
+import { useHeaderHeight } from 'expo-router/react-navigation';
 import FilterChip from '@/components/FilterChip';
 import FormField from '@/components/FormField';
 import { FontSize, Radius, Spacing } from '@/constants/theme';
@@ -23,6 +25,7 @@ const CATEGORIES: Category[] = ['Food', 'Transport', 'Shopping', 'Education', 'B
 export default function NewTransactionScreen() {
   const theme = useTheme();
   const router = useRouter();
+  const headerHeight = useHeaderHeight();
 
   // ALL values in one state object (controlled inputs: the state is the truth)
   const [values, setValues] = useState(emptyFormValues);
@@ -69,7 +72,13 @@ export default function NewTransactionScreen() {
           ),
         }}
       />
-        <ScrollView contentContainerStyle={styles.container}>
+      {/* pushes the content up when the keyboard opens (offset = height of the header) */}
+      <KeyboardAvoidingView style={styles.flex} behavior="padding" keyboardVerticalOffset={headerHeight}>
+        <ScrollView
+          contentContainerStyle={styles.container}
+          keyboardShouldPersistTaps="handled" // first tap on Save saves, instead of only closing the keyboard
+          keyboardDismissMode="on-drag" // scrolling closes the keyboard
+        >
           <FormField
             label="Title"
             placeholder="e.g. Groceries at Bingo"
@@ -138,11 +147,13 @@ export default function NewTransactionScreen() {
             <Text style={{ color: theme.onPrimary, fontWeight: 'bold' }}>Save</Text>
           </Pressable>
         </ScrollView>
+      </KeyboardAvoidingView>
     </>
   );
 }
 
 const styles = StyleSheet.create({
+  flex: { flex: 1 },
   container: { padding: Spacing.lg, gap: Spacing.md },
   label: { fontSize: FontSize.small, fontWeight: 'bold' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm },
