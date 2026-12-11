@@ -12,6 +12,7 @@ export const Colors = {
     onPrimary: '#FFFFFF', // text drawn on top of the primary colour
     income: '#1E8E3E',
     expense: '#D93025',
+    danger: '#C5221F', // error messages and borders in forms
   },
   dark: {
     text: '#F2F4F7',
@@ -23,6 +24,7 @@ export const Colors = {
     onPrimary: '#0F1424',
     income: '#6FCF97',
     expense: '#FF8A80',
+    danger: '#FF6B6B',
   },
 } as const;
 
