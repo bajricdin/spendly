@@ -19,6 +19,17 @@ Then scan the QR code with the Expo Go app on your phone.
 |---|---|
 | ![Home in light mode](docs/home-light.png) | ![Home in dark mode](docs/home-dark.png) |
 
+## Transaction form
+
+| Field | Input | Keyboard | Rule |
+|---|---|---|---|
+| Title | text | default, sentences | required, not only spaces |
+| Date | text `YYYY-MM-DD` | numbers and punctuation | a real date, not in the future |
+| Amount | number | decimal pad | required, a number greater than 0 (`11,5` is accepted) |
+| Type | choice: Income / Expense | – | one must be chosen |
+| Category | choice: Food, Transport, Shopping, Education, Bills, Salary, Other | – | one must be chosen |
+| Note | switch "Add a note" + text | default | optional |
+
 ## Features
 
 - [x] List of transactions (mock data)
