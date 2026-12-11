@@ -1,3 +1,5 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
+import type { ComponentProps } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { FontSize, Radius, Spacing } from '@/constants/theme';
@@ -5,16 +7,19 @@ import { useTheme } from '@/hooks/use-theme';
 import type { Category, Transaction } from '@/types';
 import { formatAmount } from '@/utils/format';
 
-// One emoji per category. Record<Category, string> means: every category
-// must have exactly one string, so TypeScript complains if we forget one.
-const CATEGORY_ICONS: Record<Category, string> = {
-  Food: '🍔',
-  Transport: '🚌',
-  Shopping: '🛍️',
-  Education: '📚',
-  Bills: '💡',
-  Salary: '💼',
-  Other: '📦',
+// The type of a valid Ionicons icon name, e.g. 'bus-outline'.
+type IconName = ComponentProps<typeof Ionicons>['name'];
+
+// One outline icon per category. Record<Category, IconName> means: every category
+// must have exactly one icon, so TypeScript complains if we forget one or misspell it.
+const CATEGORY_ICONS: Record<Category, IconName> = {
+  Food: 'fast-food-outline',
+  Transport: 'bus-outline',
+  Shopping: 'bag-handle-outline',
+  Education: 'school-outline',
+  Bills: 'flash-outline',
+  Salary: 'wallet-outline',
+  Other: 'ellipsis-horizontal',
 };
 
 // Props = the inputs this component receives from its parent.
@@ -55,7 +60,7 @@ export default function TransactionCard({
     >
       {/* the icon box, with a small badge over its top-right corner */}
       <View style={[styles.icon, { backgroundColor: theme.background }]}>
-        <Text style={styles.emoji}>{CATEGORY_ICONS[transaction.category]}</Text>
+        <Ionicons name={CATEGORY_ICONS[transaction.category]} size={22} color={theme.primary} />
         <Text style={[styles.badge, { backgroundColor: amountColor, color: theme.onPrimary }]}>
           {isIncome ? '+' : '−'}
         </Text>
@@ -94,7 +99,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  emoji: { fontSize: FontSize.title },
   badge: {
     position: 'absolute', // taken out of the normal layout and placed on top
     top: -Spacing.xs,

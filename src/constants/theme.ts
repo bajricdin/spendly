@@ -3,28 +3,28 @@
 
 export const Colors = {
   light: {
-    text: '#1A2433',
-    muted: '#5B6475', // less important text: labels, dates
-    background: '#FFFFFF',
-    card: '#F3F5FB',
-    border: '#DDE2EE',
-    primary: '#4F46E5', // Spendly's main colour (indigo)
+    text: '#22302A', // dark charcoal-green
+    muted: '#5E6B63', // less important text: labels, dates
+    background: '#F7F5EF', // warm off-white
+    card: '#FFFFFF',
+    border: '#E3DFD4',
+    primary: '#2F6B4F', // Spendly's main colour (forest green)
     onPrimary: '#FFFFFF', // text drawn on top of the primary colour
-    income: '#1E8E3E',
-    expense: '#D93025',
-    danger: '#C5221F', // error messages and borders in forms
+    income: '#2F6B4F',
+    expense: '#B4463C',
+    danger: '#B4463C', // error messages and borders in forms
   },
   dark: {
-    text: '#F2F4F7',
-    muted: '#9AA6B5',
-    background: '#0F1424', // dark blue-grey, not pure black
-    card: '#1A2133',
-    border: '#2A3348',
-    primary: '#A5B4FC', // lighter indigo so it stays readable on dark
-    onPrimary: '#0F1424',
-    income: '#6FCF97',
-    expense: '#FF8A80',
-    danger: '#FF6B6B',
+    text: '#ECEFEA',
+    muted: '#9CA89F',
+    background: '#141A17', // very dark green-grey, not pure black
+    card: '#1E2622',
+    border: '#2C3631',
+    primary: '#7BC49A', // lighter green so it stays readable on dark
+    onPrimary: '#141A17',
+    income: '#7BC49A',
+    expense: '#E58A7F',
+    danger: '#F08A80',
   },
 } as const;
 
