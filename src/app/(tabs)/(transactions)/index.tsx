@@ -1,5 +1,5 @@
-import { useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -43,27 +43,30 @@ export default function HomeScreen() {
   const [refreshing, setRefreshing] = useState(false); // pull-to-refresh spinner
   const [filter, setFilter] = useState<Filter>('all');
 
-  // Load the transactions when the screen opens, and again when "attempt" changes.
-  useEffect(() => {
-    let ignore = false; // set to true if the screen closes before loading finishes
+  // Load the transactions every time this screen comes into view (e.g. when the
+  // Add modal closes), and again when "attempt" changes.
+  useFocusEffect(
+    useCallback(() => {
+      let ignore = false; // set to true if the screen closes before loading finishes
 
-    async function load() {
-      try {
-        const data = await fetchTransactions();
-        if (!ignore) {
-          setTransactions(data);
-          setStatus('ready');
+      async function load() {
+        try {
+          const data = await fetchTransactions();
+          if (!ignore) {
+            setTransactions(data);
+            setStatus('ready');
+          }
+        } catch {
+          if (!ignore) setStatus('error');
         }
-      } catch {
-        if (!ignore) setStatus('error');
       }
-    }
 
-    load();
-    return () => {
-      ignore = true; // cleanup: ignore the answer of an old request
-    };
-  }, [attempt]);
+      load();
+      return () => {
+        ignore = true; // cleanup: ignore the answer of an old request
+      };
+    }, [attempt]),
+  );
 
   function retry() {
     setStatus('loading');

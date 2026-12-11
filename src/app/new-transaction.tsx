@@ -1,6 +1,7 @@
 import { Stack, useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import {
+  ActivityIndicator,
   KeyboardAvoidingView,
   Pressable,
   ScrollView,
@@ -14,9 +15,10 @@ import { useHeaderHeight } from 'expo-router/react-navigation';
 import FilterChip from '@/components/FilterChip';
 import FormField from '@/components/FormField';
 import { FontSize, Radius, Spacing } from '@/constants/theme';
+import { saveTransaction } from '@/data/api';
 import { useTheme } from '@/hooks/use-theme';
 import type { Category } from '@/types';
-import { emptyFormValues, validateTransaction } from '@/utils/transaction-form';
+import { emptyFormValues, fromFormValues, validateTransaction } from '@/utils/transaction-form';
 import type { TransactionFormValues } from '@/utils/transaction-form';
 
 const CATEGORIES: Category[] = ['Food', 'Transport', 'Shopping', 'Education', 'Bills', 'Salary', 'Other'];
@@ -30,6 +32,7 @@ export default function NewTransactionScreen() {
   // ALL values in one state object (controlled inputs: the state is the truth)
   const [values, setValues] = useState(emptyFormValues);
   const [submitted, setSubmitted] = useState(false); // has Save been pressed once?
+  const [saving, setSaving] = useState(false);
 
   // refs = handles to the text fields, so "Next" can move the cursor into the next one
   const dateRef = useRef<TextInputInstance>(null);
@@ -54,10 +57,17 @@ export default function NewTransactionScreen() {
   const errors = validateTransaction(values);
   const shown = submitted ? errors : {};
 
-  function handleSave() {
+  async function handleSave() {
+    if (saving) return; // a second quick tap does nothing
     setSubmitted(true);
     if (Object.keys(errors).length > 0) return; // still errors: show them, don't save
-    console.log(values); // saving comes in the next step
+    setSaving(true);
+    try {
+      await saveTransaction(fromFormValues(values)); // convert the strings, then save
+      close();
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
@@ -143,8 +153,16 @@ export default function NewTransactionScreen() {
             />
           ) : null}
 
-          <Pressable onPress={handleSave} style={[styles.button, { backgroundColor: theme.primary }]}>
-            <Text style={{ color: theme.onPrimary, fontWeight: 'bold' }}>Save</Text>
+          <Pressable
+            onPress={handleSave}
+            disabled={saving} // cannot be pressed again while saving
+            style={[styles.button, { backgroundColor: theme.primary }]}
+          >
+            {saving ? (
+              <ActivityIndicator color={theme.onPrimary} />
+            ) : (
+              <Text style={{ color: theme.onPrimary, fontWeight: 'bold' }}>Save</Text>
+            )}
           </Pressable>
         </ScrollView>
       </KeyboardAvoidingView>
