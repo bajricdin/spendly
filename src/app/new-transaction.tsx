@@ -14,7 +14,7 @@ import FormField from '@/components/FormField';
 import { FontSize, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import type { Category } from '@/types';
-import { emptyFormValues } from '@/utils/transaction-form';
+import { emptyFormValues, validateTransaction } from '@/utils/transaction-form';
 import type { TransactionFormValues } from '@/utils/transaction-form';
 
 const CATEGORIES: Category[] = ['Food', 'Transport', 'Shopping', 'Education', 'Bills', 'Salary', 'Other'];
@@ -26,6 +26,7 @@ export default function NewTransactionScreen() {
 
   // ALL values in one state object (controlled inputs: the state is the truth)
   const [values, setValues] = useState(emptyFormValues);
+  const [submitted, setSubmitted] = useState(false); // has Save been pressed once?
 
   // refs = handles to the text fields, so "Next" can move the cursor into the next one
   const dateRef = useRef<TextInputInstance>(null);
@@ -45,8 +46,15 @@ export default function NewTransactionScreen() {
     setValues((v) => ({ ...v, [key]: value }));
   }
 
+  // Errors are CALCULATED on every render (not stored in state),
+  // and only SHOWN after the first press of Save.
+  const errors = validateTransaction(values);
+  const shown = submitted ? errors : {};
+
   function handleSave() {
-    console.log(values); // for now, only show the values in the terminal
+    setSubmitted(true);
+    if (Object.keys(errors).length > 0) return; // still errors: show them, don't save
+    console.log(values); // saving comes in the next step
   }
 
   return (
@@ -67,6 +75,7 @@ export default function NewTransactionScreen() {
             placeholder="e.g. Groceries at Bingo"
             value={values.title}
             onChangeText={(text) => set('title', text)}
+            error={shown.title}
             autoCapitalize="sentences"
             returnKeyType="next"
             submitBehavior="submit" // Next keeps the keyboard open
@@ -78,6 +87,7 @@ export default function NewTransactionScreen() {
             placeholder="YYYY-MM-DD"
             value={values.date}
             onChangeText={(text) => set('date', text)}
+            error={shown.date}
             keyboardType="numbers-and-punctuation"
             returnKeyType="next"
             submitBehavior="submit"
@@ -90,6 +100,7 @@ export default function NewTransactionScreen() {
             placeholder="e.g. 12,50"
             value={values.amount}
             onChangeText={(text) => set('amount', text)}
+            error={shown.amount}
             keyboardType="decimal-pad"
           />
 
@@ -98,6 +109,7 @@ export default function NewTransactionScreen() {
             <FilterChip label="Expense" selected={values.type === 'expense'} onPress={() => set('type', 'expense')} />
             <FilterChip label="Income" selected={values.type === 'income'} onPress={() => set('type', 'income')} />
           </View>
+          {shown.type ? <Text style={{ color: theme.danger }}>{shown.type}</Text> : null}
 
           <Text style={[styles.label, { color: theme.text }]}>Category</Text>
           <View style={styles.chips}>
@@ -105,6 +117,7 @@ export default function NewTransactionScreen() {
               <FilterChip key={c} label={c} selected={values.category === c} onPress={() => set('category', c)} />
             ))}
           </View>
+          {shown.category ? <Text style={{ color: theme.danger }}>{shown.category}</Text> : null}
 
           {/* the switch shows the optional note field only when it is on */}
           <View style={styles.switchRow}>

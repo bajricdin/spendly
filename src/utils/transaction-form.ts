@@ -12,6 +12,9 @@ export type TransactionFormValues = {
   note: string;
 };
 
+// One message per field that is wrong, e.g. { amount: 'Enter an amount.' }
+export type TransactionFormErrors = Partial<Record<keyof TransactionFormValues, string>>;
+
 // The data we save: a Transaction without the id (the "server" gives the id).
 export type TransactionInput = Omit<Transaction, 'id'>;
 
@@ -46,7 +49,7 @@ export function parseAmount(text: string): number {
   return Number(text.trim().replace(',', '.'));
 }
 
-// Form values → data to save.
+// Form values → data to save. Only call this after validation passed.
 export function fromFormValues(values: TransactionFormValues): TransactionInput {
   return {
     title: values.title.trim(),
@@ -56,4 +59,37 @@ export function fromFormValues(values: TransactionFormValues): TransactionInput 
     category: values.category!,
     note: values.hasNote && values.note.trim() ? values.note.trim() : undefined,
   };
+}
+
+// Is 'YYYY-MM-DD' a real date? (2026-02-30 is not)
+function isRealDate(text: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return false; // wrong shape
+  const [y, m, d] = text.split('-').map(Number);
+  const date = new Date(y, m - 1, d);
+  // JavaScript turns Feb 30 into Mar 2, so check that nothing moved
+  return date.getFullYear() === y && date.getMonth() === m - 1 && date.getDate() === d;
+}
+
+// A PURE function: same input → always the same output, it changes nothing.
+// todayDate is a parameter (with a default) so it can be tested with a fixed date.
+export function validateTransaction(
+  values: TransactionFormValues,
+  todayDate: string = today(),
+): TransactionFormErrors {
+  const errors: TransactionFormErrors = {};
+
+  if (!values.title.trim()) errors.title = 'Enter a title.';
+
+  const amount = parseAmount(values.amount);
+  if (!values.amount.trim()) errors.amount = 'Enter an amount.';
+  else if (Number.isNaN(amount)) errors.amount = 'The amount must be a number, e.g. 12,50.';
+  else if (amount <= 0) errors.amount = 'The amount must be greater than 0.';
+
+  if (!isRealDate(values.date)) errors.date = 'Enter a real date as YYYY-MM-DD.';
+  else if (values.date > todayDate) errors.date = 'The date cannot be in the future.';
+
+  if (!values.type) errors.type = 'Choose income or expense.';
+  if (!values.category) errors.category = 'Choose a category.';
+
+  return errors;
 }
