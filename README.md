@@ -15,9 +15,13 @@ Then scan the QR code with the Expo Go app on your phone.
 
 ## Screenshots
 
-| Light mode | Dark mode |
-|---|---|
-| ![Home in light mode](docs/home-light.png) | ![Home in dark mode](docs/home-dark.png) |
+| Transactions (light) | Transactions (dark) | Statistics |
+|---|---|---|
+| ![Transactions in light mode](docs/home-light.png) | ![Transactions in dark mode](docs/home-dark.png) | ![Statistics tab](docs/stats.png) |
+
+| Details | New transaction | Validation |
+|---|---|---|
+| ![Transaction details](docs/details.png) | ![New transaction form](docs/form.png) | ![Form with error messages](docs/form-errors.png) |
 
 ## Transaction form
 
