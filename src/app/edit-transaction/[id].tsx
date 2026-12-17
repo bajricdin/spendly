@@ -3,8 +3,9 @@ import { Pressable, Text } from 'react-native';
 import EmptyState from '@/components/EmptyState';
 import TransactionForm from '@/components/TransactionForm';
 import { FontSize } from '@/constants/theme';
-import { getTransaction, updateTransaction } from '@/data/api';
+import { getTransaction } from '@/data/api';
 import { useTheme } from '@/hooks/use-theme';
+import { useTransactionsStore } from '@/store/transactions-store';
 import { fromFormValues, toFormValues } from '@/utils/transaction-form';
 import type { TransactionFormValues } from '@/utils/transaction-form';
 
@@ -14,6 +15,7 @@ export default function EditTransactionScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
   const transaction = getTransaction(id);
+  const updateTransaction = useTransactionsStore((state) => state.updateTransaction);
 
   function close() {
     if (router.canGoBack()) {

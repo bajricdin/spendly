@@ -2,8 +2,8 @@ import { Stack, useRouter } from 'expo-router';
 import { Pressable, Text } from 'react-native';
 import TransactionForm from '@/components/TransactionForm';
 import { FontSize } from '@/constants/theme';
-import { saveTransaction } from '@/data/api';
 import { useTheme } from '@/hooks/use-theme';
+import { useTransactionsStore } from '@/store/transactions-store';
 import { emptyFormValues, fromFormValues } from '@/utils/transaction-form';
 import type { TransactionFormValues } from '@/utils/transaction-form';
 
@@ -11,6 +11,7 @@ import type { TransactionFormValues } from '@/utils/transaction-form';
 export default function NewTransactionScreen() {
   const theme = useTheme();
   const router = useRouter();
+  const addTransaction = useTransactionsStore((state) => state.addTransaction);
 
   // Close the modal. If it was opened directly (no history), go to the list instead.
   function close() {
@@ -21,9 +22,9 @@ export default function NewTransactionScreen() {
     }
   }
 
-  // Called by the form with valid values: convert, save, close.
+  // Called by the form with valid values: convert, save in the store, close.
   async function handleSubmit(values: TransactionFormValues) {
-    await saveTransaction(fromFormValues(values));
+    await addTransaction(fromFormValues(values));
     close();
   }
 
