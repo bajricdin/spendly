@@ -34,6 +34,21 @@ Then scan the QR code with the Expo Go app on your phone.
 | Category | choice: Food, Transport, Shopping, Education, Bills, Salary, Other | – | one must be chosen |
 | Note | switch "Add a note" + text | default | optional |
 
+## State
+
+Only data that more than one screen needs is global. Everything else stays in the component that uses it.
+
+| State | Who needs it | Where it lives |
+|---|---|---|
+| Transactions | List, details, statistics, add and edit | Global store |
+| Loading status of the transactions | Every screen that shows transactions | Global store |
+| Selected filter (All / Income / Expenses) | Only the list | Local `useState` in the list |
+| `refreshing` (pull to refresh) | Only the list | Local `useState` in the list |
+| Form values, `submitted`, `saving` | Only the form | Local `useState` in `TransactionForm` |
+| Light or dark mode | Every screen | The device, read with `useColorScheme` |
+
+Totals and the filtered list are not state: they are calculated from the transactions on every render.
+
 ## Features
 
 - [x] List of transactions (mock data)
