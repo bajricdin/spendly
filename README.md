@@ -49,6 +49,8 @@ Only data that more than one screen needs is global. Everything else stays in th
 
 Totals and the filtered list are not state: they are calculated from the transactions on every render.
 
+Each selector returns one value. A selector that returns an object, such as `(state) => ({ transactions: state.transactions, status: state.status })`, fails with "Maximum update depth exceeded", because it creates a new object every time, so the store always sees a change and renders again without end.
+
 ## Features
 
 - [x] List of transactions (mock data)
@@ -64,6 +66,7 @@ Totals and the filtered list are not state: they are calculated from the transac
 - [x] Tabs (Transactions and Statistics) and an Add modal
 - [x] Spending by category and biggest expense
 - [x] Add and edit transactions with validation
+- [x] Global state with a Zustand store shared by all screens
 - [ ] Monthly budget and statistics
 - [ ] Settings saved on the device (currency, budget)
 - [ ] Receipt photo from the gallery and haptic feedback
