@@ -1,6 +1,6 @@
 import type { Transaction } from '@/types';
 
-// Mock (fake) data. Every screen reads from here until Supabase in Week 13.
+// Mock (fake) data. Only the fake server (api.ts) uses it, until Supabase in Week 13.
 export const transactions: Transaction[] = [
   {
     id: '1',
