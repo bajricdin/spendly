@@ -65,3 +65,9 @@ export const useTransactionsStore = create<TransactionsState>()((set, get) => ({
     }));
   },
 }));
+
+// One transaction by its id (undefined when there is none), for details and edit.
+// Ids are strings ('1', '2'...), and so are route parameters, so we compare strings.
+export function useTransaction(id: string) {
+  return useTransactionsStore((state) => state.transactions.find((t) => t.id === id));
+}

@@ -1,11 +1,11 @@
-import { Link, Stack, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { Link, Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import EmptyState from '@/components/EmptyState';
+import LoadStatus from '@/components/LoadStatus';
 import TransactionDetails from '@/components/TransactionDetails';
 import { FontSize, Radius, Spacing } from '@/constants/theme';
-import { getTransaction } from '@/data/api';
 import { useTheme } from '@/hooks/use-theme';
+import { useTransaction, useTransactionsStore } from '@/store/transactions-store';
 
 // [id] in the file name = a DYNAMIC route: /transaction/1, /transaction/2 ...
 // all open this same screen, each with a different id.
@@ -15,15 +15,11 @@ export default function TransactionDetailsScreen() {
 
   // read the [id] part of the address; route parameters are always strings
   const { id } = useLocalSearchParams<{ id: string }>();
-  const [transaction, setTransaction] = useState(() => getTransaction(id));
+  const transaction = useTransaction(id); // re-renders by itself after an edit
+  const status = useTransactionsStore((state) => state.status);
 
-  // Read the transaction again every time this screen comes into view,
-  // so the changes from the Edit modal show up after saving.
-  useFocusEffect(
-    useCallback(() => {
-      setTransaction(getTransaction(id));
-    }, [id]),
-  );
+  // Opened directly from a link: the transactions may still be loading.
+  if (status !== 'ready') return <LoadStatus />;
 
   // No transaction with this id (e.g. /transaction/99): show a message, not a crash.
   if (!transaction) {

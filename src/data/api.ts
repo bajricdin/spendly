@@ -16,12 +16,6 @@ export async function fetchTransactions(options: { fail?: boolean } = {}): Promi
   return [...transactions]; // a NEW array, so React sees that the list changed
 }
 
-// Finds one transaction by its id, or returns undefined when there is none.
-// Ids are strings ('1', '2'...), and so are route parameters, so we compare strings.
-export function getTransaction(id: string): Transaction | undefined {
-  return transactions.find((t) => t.id === id);
-}
-
 // "Saves" a new transaction: gives it an id and puts it first in the list.
 export async function saveTransaction(input: TransactionInput): Promise<Transaction> {
   await wait(600);
