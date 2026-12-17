@@ -30,11 +30,18 @@ export async function saveTransaction(input: TransactionInput): Promise<Transact
   return transaction;
 }
 
-// Replaces the fields of an existing transaction (keeps its id and receipt photo).
-export async function updateTransaction(id: string, input: TransactionInput): Promise<void> {
+// Replaces the fields of an existing transaction (keeps its id and receipt photo)
+// and returns the new version.
+export async function updateTransaction(id: string, input: TransactionInput): Promise<Transaction> {
   await wait(600);
   const index = transactions.findIndex((t) => t.id === id);
-  if (index !== -1) {
-    transactions[index] = { ...transactions[index], ...input };
-  }
+  if (index === -1) throw new Error('Transaction not found');
+  transactions[index] = { ...transactions[index], ...input };
+  return transactions[index];
+}
+
+// Removes a transaction from the "server", so it doesn't come back after a refresh.
+export function deleteTransaction(id: string): void {
+  const index = transactions.findIndex((t) => t.id === id);
+  if (index !== -1) transactions.splice(index, 1); // splice = remove 1 item at this position
 }
