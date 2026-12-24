@@ -1,10 +1,11 @@
 import { Link, Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import EmptyState from '@/components/EmptyState';
+import Loading from '@/components/Loading';
 import TransactionDetails from '@/components/TransactionDetails';
 import { FontSize, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { useTransaction } from '@/store/transactions-store';
+import { useTransaction, useTransactionsStore } from '@/store/transactions-store';
 
 // [id] in the file name = a DYNAMIC route: /transaction/1, /transaction/2 ...
 // all open this same screen, each with a different id.
@@ -15,6 +16,10 @@ export default function TransactionDetailsScreen() {
   // read the [id] part of the address; route parameters are always strings
   const { id } = useLocalSearchParams<{ id: string }>();
   const transaction = useTransaction(id); // re-renders by itself after an edit
+  const hydrated = useTransactionsStore((state) => state.hydrated);
+
+  // Opened directly from a link: the saved data may not be read yet.
+  if (!hydrated) return <Loading />;
 
   // No transaction with this id (e.g. /transaction/99): show a message, not a crash.
   if (!transaction) {

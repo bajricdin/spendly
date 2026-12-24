@@ -1,6 +1,7 @@
 import { Link } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import EmptyState from '@/components/EmptyState';
+import Loading from '@/components/Loading';
 import SummaryRow from '@/components/SummaryRow';
 import { FontSize, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
@@ -13,7 +14,9 @@ export default function StatsScreen() {
   const theme = useTheme();
 
   const transactions = useTransactionsStore((state) => state.transactions);
+  const hydrated = useTransactionsStore((state) => state.hydrated);
 
+  if (!hydrated) return <Loading />;
   if (transactions.length === 0) {
     return <EmptyState title="No statistics yet" message="Add a transaction to see your totals." />;
   }

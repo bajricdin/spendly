@@ -4,6 +4,7 @@ import { Alert, FlatList, StyleSheet, useWindowDimensions, View } from 'react-na
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import EmptyState from '@/components/EmptyState';
 import FilterChip from '@/components/FilterChip';
+import Loading from '@/components/Loading';
 import SummaryRow from '@/components/SummaryRow';
 import TransactionCard from '@/components/TransactionCard';
 import { Spacing } from '@/constants/theme';
@@ -26,6 +27,7 @@ export default function HomeScreen() {
 
   // Global state: one selector per value. The screen re-renders when that value changes.
   const transactions = useTransactionsStore((state) => state.transactions);
+  const hydrated = useTransactionsStore((state) => state.hydrated);
   const deleteTransaction = useTransactionsStore((state) => state.deleteTransaction);
 
   // Local state: only this screen needs it.
@@ -50,6 +52,9 @@ export default function HomeScreen() {
 
   // Derived value: the list we actually show, calculated from state on every render.
   const visible = filter === 'all' ? transactions : transactions.filter((t) => t.type === filter);
+
+  // Until the saved data is read, the store holds the sample data: show a spinner instead.
+  if (!hydrated) return <Loading />;
 
   return (
     <FlatList

@@ -8,6 +8,7 @@ import type { TransactionInput } from '@/utils/transaction-form';
 // What the store holds: the data AND the functions (actions) that change it.
 type TransactionsState = {
   transactions: Transaction[];
+  hydrated: boolean; // has the saved data been read from the phone?
   addTransaction: (input: TransactionInput) => void;
   updateTransaction: (id: string, input: TransactionInput) => void;
   deleteTransaction: (id: string) => void;
@@ -19,6 +20,7 @@ export const useTransactionsStore = create<TransactionsState>()(
   persist(
     (set) => ({
       transactions: sampleTransactions, // only used when nothing is saved yet
+      hydrated: false,
 
       // Every change sets a NEW array. Never push or splice here:
       // with the same array, React does not see a change.
@@ -45,6 +47,10 @@ export const useTransactionsStore = create<TransactionsState>()(
       storage: createJSONStorage(() => AsyncStorage), // as JSON text, in the phone's storage
       partialize: (state) => ({ transactions: state.transactions }), // save ONLY the data
       version: 1, // increase it if the shape of a transaction ever changes
+      // returns a function that runs when reading is finished (also when nothing was saved)
+      onRehydrateStorage: () => () => {
+        useTransactionsStore.setState({ hydrated: true });
+      },
     },
   ),
 );
