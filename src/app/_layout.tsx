@@ -33,7 +33,11 @@ export default function RootLayout() {
       <Stack screenOptions={headerOptions}>
         {/* the tabs have their own headers inside, so no header here (else we'd see two) */}
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="about" options={{ title: 'About' }} />
+        {/* headerBackTitle = the text on the iOS back button (else it shows "(tabs)") */}
+        <Stack.Screen
+          name="about"
+          options={{ title: 'About', headerBackTitle: 'Transactions' }}
+        />
         {/* presentation: 'modal' = slides up from the bottom, over the tab bar */}
         <Stack.Screen
           name="new-transaction"
