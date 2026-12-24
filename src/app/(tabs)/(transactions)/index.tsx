@@ -4,7 +4,6 @@ import { Alert, FlatList, StyleSheet, useWindowDimensions, View } from 'react-na
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import EmptyState from '@/components/EmptyState';
 import FilterChip from '@/components/FilterChip';
-import LoadStatus from '@/components/LoadStatus';
 import SummaryRow from '@/components/SummaryRow';
 import TransactionCard from '@/components/TransactionCard';
 import { Spacing } from '@/constants/theme';
@@ -27,20 +26,10 @@ export default function HomeScreen() {
 
   // Global state: one selector per value. The screen re-renders when that value changes.
   const transactions = useTransactionsStore((state) => state.transactions);
-  const status = useTransactionsStore((state) => state.status);
-  const refresh = useTransactionsStore((state) => state.refresh);
   const deleteTransaction = useTransactionsStore((state) => state.deleteTransaction);
 
   // Local state: only this screen needs it.
-  const [refreshing, setRefreshing] = useState(false); // pull-to-refresh spinner
   const [filter, setFilter] = useState<Filter>('all');
-
-  // Pull-to-refresh: the old list stays visible under the small spinner.
-  async function handleRefresh() {
-    setRefreshing(true);
-    await refresh();
-    setRefreshing(false);
-  }
 
   // Long press on a card: ask first, then remove it from the store.
   function confirmDelete(transaction: Transaction) {
@@ -61,9 +50,6 @@ export default function HomeScreen() {
 
   // Derived value: the list we actually show, calculated from state on every render.
   const visible = filter === 'all' ? transactions : transactions.filter((t) => t.type === filter);
-
-  // Not loaded yet (or failed): a spinner or the error message.
-  if (status !== 'ready') return <LoadStatus />;
 
   return (
     <FlatList
@@ -109,8 +95,6 @@ export default function HomeScreen() {
           />
         )
       }
-      refreshing={refreshing}
-      onRefresh={handleRefresh}
       // flexGrow: 1 lets the empty state fill the screen so it can be centred
       contentContainerStyle={[styles.list, { paddingBottom: Spacing.md + insets.bottom }]}
     />

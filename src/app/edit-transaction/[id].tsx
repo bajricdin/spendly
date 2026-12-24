@@ -1,7 +1,6 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, Text } from 'react-native';
 import EmptyState from '@/components/EmptyState';
-import LoadStatus from '@/components/LoadStatus';
 import TransactionForm from '@/components/TransactionForm';
 import { FontSize } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
@@ -15,7 +14,6 @@ export default function EditTransactionScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
   const transaction = useTransaction(id);
-  const status = useTransactionsStore((state) => state.status);
   const updateTransaction = useTransactionsStore((state) => state.updateTransaction);
 
   function close() {
@@ -26,8 +24,8 @@ export default function EditTransactionScreen() {
     }
   }
 
-  async function handleSubmit(values: TransactionFormValues) {
-    await updateTransaction(id, fromFormValues(values));
+  function handleSubmit(values: TransactionFormValues) {
+    updateTransaction(id, fromFormValues(values));
     close();
   }
 
@@ -37,10 +35,9 @@ export default function EditTransactionScreen() {
     </Pressable>
   );
 
-  // Wait until the transactions are loaded: the form reads initialValues only ONCE,
-  // so if we showed it too early it would start empty and stay empty.
-  let content = <LoadStatus />;
-  if (status === 'ready' && transaction) {
+  // Unknown id: say so, instead of showing an empty form.
+  let content = <EmptyState title="Transaction not found" message="It may have been deleted." />;
+  if (transaction) {
     content = (
       <TransactionForm
         initialValues={toFormValues(transaction)} // starts filled in with the saved values
@@ -48,8 +45,6 @@ export default function EditTransactionScreen() {
         onSubmit={handleSubmit}
       />
     );
-  } else if (status === 'ready') {
-    content = <EmptyState title="Transaction not found" message="It may have been deleted." />;
   }
 
   return (

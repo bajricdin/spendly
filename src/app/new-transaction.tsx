@@ -23,8 +23,8 @@ export default function NewTransactionScreen() {
   }
 
   // Called by the form with valid values: convert, save in the store, close.
-  async function handleSubmit(values: TransactionFormValues) {
-    await addTransaction(fromFormValues(values));
+  function handleSubmit(values: TransactionFormValues) {
+    addTransaction(fromFormValues(values));
     close();
   }
 

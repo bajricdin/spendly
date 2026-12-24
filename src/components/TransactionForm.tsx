@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react';
 import {
-  ActivityIndicator,
   KeyboardAvoidingView,
   Pressable,
   ScrollView,
@@ -24,7 +23,7 @@ const CATEGORIES: Category[] = ['Food', 'Transport', 'Shopping', 'Education', 'B
 type TransactionFormProps = {
   initialValues: TransactionFormValues; // empty for "new", filled in for "edit"
   submitLabel: string; // text on the button, e.g. 'Save'
-  onSubmit: (values: TransactionFormValues) => Promise<void>; // what to do with valid values
+  onSubmit: (values: TransactionFormValues) => void; // what to do with valid values
 };
 
 // The form for creating AND editing a transaction. The screen decides what happens on save.
@@ -51,16 +50,12 @@ export default function TransactionForm({ initialValues, submitLabel, onSubmit }
   const errors = validateTransaction(values);
   const shown = submitted ? errors : {};
 
-  async function handleSave() {
+  function handleSave() {
     if (saving) return; // a second quick tap does nothing
     setSubmitted(true);
     if (Object.keys(errors).length > 0) return; // still errors: show them, don't save
-    setSaving(true);
-    try {
-      await onSubmit(values);
-    } finally {
-      setSaving(false);
-    }
+    setSaving(true); // stays true: the screen closes right after saving
+    onSubmit(values);
   }
 
   return (
@@ -137,14 +132,10 @@ export default function TransactionForm({ initialValues, submitLabel, onSubmit }
 
         <Pressable
           onPress={handleSave}
-          disabled={saving} // cannot be pressed again while saving
+          disabled={saving} // cannot be pressed again while the screen closes
           style={[styles.button, { backgroundColor: theme.primary }]}
         >
-          {saving ? (
-            <ActivityIndicator color={theme.onPrimary} />
-          ) : (
-            <Text style={{ color: theme.onPrimary, fontWeight: 'bold' }}>{submitLabel}</Text>
-          )}
+          <Text style={{ color: theme.onPrimary, fontWeight: 'bold' }}>{submitLabel}</Text>
         </Pressable>
       </ScrollView>
     </KeyboardAvoidingView>

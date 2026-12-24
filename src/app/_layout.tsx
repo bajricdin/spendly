@@ -15,9 +15,7 @@
 */
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
 import { useHeaderOptions } from '@/hooks/use-header-options';
-import { useTransactionsStore } from '@/store/transactions-store';
 
 // When the app is opened directly on e.g. /new-transaction, put the tabs underneath it.
 export const unstable_settings = {
@@ -27,13 +25,6 @@ export const unstable_settings = {
 // The root layout wraps every screen.
 export default function RootLayout() {
   const headerOptions = useHeaderOptions();
-  const load = useTransactionsStore((state) => state.load);
-
-  // Load the transactions ONCE, when the app starts. An action never changes,
-  // so this effect does not run again.
-  useEffect(() => {
-    load();
-  }, [load]);
 
   return (
     <>
