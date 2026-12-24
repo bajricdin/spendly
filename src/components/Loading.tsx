@@ -1,7 +1,6 @@
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useTheme } from '@/hooks/use-theme';
 
-// A spinner in the middle of the screen, shown until the saved data has been read.
 export default function Loading() {
   const theme = useTheme();
 

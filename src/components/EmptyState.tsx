@@ -7,7 +7,6 @@ type EmptyStateProps = {
   message: string;
 };
 
-// Shown by the FlatList instead of the items when there is nothing to show.
 export default function EmptyState({ title, message }: EmptyStateProps) {
   const theme = useTheme();
 
@@ -20,7 +19,6 @@ export default function EmptyState({ title, message }: EmptyStateProps) {
 }
 
 const styles = StyleSheet.create({
-  // flex: 1 + centring = the text sits in the middle of the free space
   box: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: Spacing.xs, padding: Spacing.lg },
   title: { fontSize: FontSize.title, fontWeight: 'bold' },
   message: { fontSize: FontSize.body, textAlign: 'center' },

@@ -21,50 +21,44 @@ import type { TransactionFormValues } from '@/utils/transaction-form';
 const CATEGORIES: Category[] = ['Food', 'Transport', 'Shopping', 'Education', 'Bills', 'Salary', 'Other'];
 
 type TransactionFormProps = {
-  initialValues: TransactionFormValues; // empty for "new", filled in for "edit"
-  submitLabel: string; // text on the button, e.g. 'Save'
-  onSubmit: (values: TransactionFormValues) => void; // what to do with valid values
+  initialValues: TransactionFormValues;
+  submitLabel: string;
+  onSubmit: (values: TransactionFormValues) => void;
 };
 
-// The form for creating AND editing a transaction. The screen decides what happens on save.
 export default function TransactionForm({ initialValues, submitLabel, onSubmit }: TransactionFormProps) {
   const theme = useTheme();
   const headerHeight = useHeaderHeight();
 
-  // ALL values in one state object (controlled inputs: the state is the truth)
   const [values, setValues] = useState(initialValues);
-  const [submitted, setSubmitted] = useState(false); // has Save been pressed once?
+  const [submitted, setSubmitted] = useState(false);
   const [saving, setSaving] = useState(false);
 
-  // refs = handles to the text fields, so "Next" can move the cursor into the next one
   const dateRef = useRef<TextInputInstance>(null);
   const amountRef = useRef<TextInputInstance>(null);
 
-  // Change ONE field: copy all values (...v) and replace just this key.
   function set<K extends keyof TransactionFormValues>(key: K, value: TransactionFormValues[K]) {
     setValues((v) => ({ ...v, [key]: value }));
   }
 
-  // Errors are CALCULATED on every render (not stored in state),
-  // and only SHOWN after the first press of Save.
+  // shown only after the first press of Save
   const errors = validateTransaction(values);
   const shown = submitted ? errors : {};
 
   function handleSave() {
-    if (saving) return; // a second quick tap does nothing
+    if (saving) return; // ignore a double tap
     setSubmitted(true);
-    if (Object.keys(errors).length > 0) return; // still errors: show them, don't save
-    setSaving(true); // stays true: the screen closes right after saving
+    if (Object.keys(errors).length > 0) return;
+    setSaving(true);
     onSubmit(values);
   }
 
   return (
-    // pushes the content up when the keyboard opens (offset = height of the header)
     <KeyboardAvoidingView style={styles.flex} behavior="padding" keyboardVerticalOffset={headerHeight}>
       <ScrollView
         contentContainerStyle={styles.container}
-        keyboardShouldPersistTaps="handled" // first tap on Save saves, instead of only closing the keyboard
-        keyboardDismissMode="on-drag" // scrolling closes the keyboard
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
       >
         <FormField
           label="Title"
@@ -74,7 +68,7 @@ export default function TransactionForm({ initialValues, submitLabel, onSubmit }
           error={shown.title}
           autoCapitalize="sentences"
           returnKeyType="next"
-          submitBehavior="submit" // Next keeps the keyboard open
+          submitBehavior="submit"
           onSubmitEditing={() => dateRef.current?.focus()}
         />
         <FormField
@@ -89,7 +83,6 @@ export default function TransactionForm({ initialValues, submitLabel, onSubmit }
           submitBehavior="submit"
           onSubmitEditing={() => amountRef.current?.focus()}
         />
-        {/* last in the chain: the iOS number keypad has no Next key */}
         <FormField
           ref={amountRef}
           label="Amount (KM)"
@@ -115,7 +108,6 @@ export default function TransactionForm({ initialValues, submitLabel, onSubmit }
         </View>
         {shown.category ? <Text style={{ color: theme.danger }}>{shown.category}</Text> : null}
 
-        {/* the switch shows the optional note field only when it is on */}
         <View style={styles.switchRow}>
           <Text style={[styles.label, { color: theme.text }]}>Add a note</Text>
           <Switch value={values.hasNote} onValueChange={(on) => set('hasNote', on)} />
@@ -132,7 +124,7 @@ export default function TransactionForm({ initialValues, submitLabel, onSubmit }
 
         <Pressable
           onPress={handleSave}
-          disabled={saving} // cannot be pressed again while the screen closes
+          disabled={saving}
           style={[styles.button, { backgroundColor: theme.primary }]}
         >
           <Text style={{ color: theme.onPrimary, fontWeight: 'bold' }}>{submitLabel}</Text>

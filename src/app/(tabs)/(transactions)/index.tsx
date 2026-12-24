@@ -11,7 +11,6 @@ import { Spacing } from '@/constants/theme';
 import { useTransactionsStore } from '@/store/transactions-store';
 import type { Transaction, TransactionType } from '@/types';
 
-// Which transactions to show: all of them, or only one type.
 type Filter = 'all' | TransactionType;
 
 const FILTERS: { value: Filter; label: string }[] = [
@@ -20,20 +19,16 @@ const FILTERS: { value: Filter; label: string }[] = [
   { value: 'expense', label: 'Expenses' },
 ];
 
-// The first screen of the app (index = home). Shows all transactions.
 export default function HomeScreen() {
-  const router = useRouter(); // lets us open other screens from code
-  const insets = useSafeAreaInsets(); // space taken by the notch / home indicator
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
 
-  // Global state: one selector per value. The screen re-renders when that value changes.
   const transactions = useTransactionsStore((state) => state.transactions);
   const hydrated = useTransactionsStore((state) => state.hydrated);
   const deleteTransaction = useTransactionsStore((state) => state.deleteTransaction);
 
-  // Local state: only this screen needs it.
   const [filter, setFilter] = useState<Filter>('all');
 
-  // Long press on a card: ask first, then remove it from the store.
   function confirmDelete(transaction: Transaction) {
     Alert.alert('Delete transaction?', `"${transaction.title}" will be removed.`, [
       { text: 'Cancel', style: 'cancel' },
@@ -45,35 +40,30 @@ export default function HomeScreen() {
     ]);
   }
 
-  // Grid: 1 column on phones, 2 from 600 wide, 3 from 900 wide.
   const { width } = useWindowDimensions();
   const columns = width >= 900 ? 3 : width >= 600 ? 2 : 1;
   const cardWidth = (width - 2 * Spacing.md - (columns - 1) * Spacing.md) / columns;
 
-  // Derived value: the list we actually show, calculated from state on every render.
   const visible = filter === 'all' ? transactions : transactions.filter((t) => t.type === filter);
 
-  // Until the saved data is read, the store holds the sample data: show a spinner instead.
   if (!hydrated) return <Loading />;
 
   return (
     <FlatList
-      key={columns} // a new list when the number of columns changes (required by FlatList)
+      key={columns} // FlatList needs a new key when the columns change
       numColumns={columns}
-      columnWrapperStyle={columns > 1 ? { gap: Spacing.md } : undefined} // only allowed with 2+ columns
+      columnWrapperStyle={columns > 1 ? { gap: Spacing.md } : undefined}
       data={visible}
       keyExtractor={(t) => t.id}
       renderItem={({ item }) => (
         <TransactionCard
           transaction={item}
           style={{ width: cardWidth }}
-          // open the details screen of this transaction, e.g. /transaction/2
           onPress={() => router.push(`/transaction/${item.id}`)}
           onLongPress={() => confirmDelete(item)}
         />
       )}
       ItemSeparatorComponent={() => <View style={{ height: Spacing.md }} />}
-      // above the items, scrolls together with them
       ListHeaderComponent={
         <View style={styles.header}>
           <SummaryRow transactions={transactions} />
@@ -89,7 +79,6 @@ export default function HomeScreen() {
           </View>
         </View>
       }
-      // shown instead of the items when "visible" is empty
       ListEmptyComponent={
         filter === 'all' ? (
           <EmptyState title="No transactions yet" message="Your transactions will appear here." />
@@ -100,7 +89,6 @@ export default function HomeScreen() {
           />
         )
       }
-      // flexGrow: 1 lets the empty state fill the screen so it can be centred
       contentContainerStyle={[styles.list, { paddingBottom: Spacing.md + insets.bottom }]}
     />
   );

@@ -7,12 +7,9 @@ type SummaryRowProps = {
   transactions: Transaction[];
 };
 
-// Three equal boxes above the list: total income, total expenses and the balance.
 export default function SummaryRow({ transactions }: SummaryRowProps) {
   const theme = useTheme();
 
-  // Derived values: calculated on every render with reduce, NOT kept in state.
-  // reduce walks through the array and adds each amount to a running total (sum).
   const income = transactions
     .filter((t) => t.type === 'income')
     .reduce((sum, t) => sum + t.amount, 0);
@@ -21,7 +18,6 @@ export default function SummaryRow({ transactions }: SummaryRowProps) {
     .reduce((sum, t) => sum + t.amount, 0);
   const balance = income - expenses;
 
-  // The three boxes are the same, only the data changes, so we describe them in an array.
   const boxes = [
     { label: 'Income', value: income, color: theme.income },
     { label: 'Expenses', value: expenses, color: theme.expense },
@@ -48,7 +44,7 @@ export default function SummaryRow({ transactions }: SummaryRowProps) {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: Spacing.sm },
   box: {
-    flex: 1, // every box takes an equal share of the width
+    flex: 1,
     padding: Spacing.sm,
     borderRadius: Radius.md,
     borderWidth: 1,

@@ -4,12 +4,9 @@ import { sampleTransactions } from '@/data/sample-transactions';
 import { useTheme } from '@/hooks/use-theme';
 import { useTransactionsStore } from '@/store/transactions-store';
 
-// A simple second screen. Because this file is in src/app, Expo Router
-// turns it into the route "/about" automatically.
 export default function AboutScreen() {
   const theme = useTheme();
 
-  // For testing: delete what is saved on the phone and start again with the sample data.
   async function reset() {
     await useTransactionsStore.persist.clearStorage();
     useTransactionsStore.setState({ transactions: sampleTransactions });

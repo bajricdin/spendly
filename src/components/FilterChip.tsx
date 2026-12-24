@@ -5,10 +5,9 @@ import { useTheme } from '@/hooks/use-theme';
 type FilterChipProps = {
   label: string;
   selected: boolean;
-  onPress: () => void; // a function with no inputs that returns nothing
+  onPress: () => void;
 };
 
-// A small rounded button. The selected chip is filled with the primary colour.
 export default function FilterChip({ label, selected, onPress }: FilterChipProps) {
   const theme = useTheme();
 
@@ -16,7 +15,7 @@ export default function FilterChip({ label, selected, onPress }: FilterChipProps
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityState={{ selected }} // screen readers say "selected"
+      accessibilityState={{ selected }}
       style={[
         styles.chip,
         {

@@ -9,7 +9,6 @@ import { useTransaction, useTransactionsStore } from '@/store/transactions-store
 import { fromFormValues, toFormValues } from '@/utils/transaction-form';
 import type { TransactionFormValues } from '@/utils/transaction-form';
 
-// MODAL: edit an existing transaction with the SAME form as "new".
 export default function EditTransactionScreen() {
   const theme = useTheme();
   const router = useRouter();
@@ -37,13 +36,12 @@ export default function EditTransactionScreen() {
     </Pressable>
   );
 
-  // Wait until the saved data is read: the form reads initialValues only ONCE,
-  // so if we showed it too early it would keep the wrong values.
+  // wait for the saved data: the form reads initialValues only once
   let content = <Loading />;
   if (hydrated && transaction) {
     content = (
       <TransactionForm
-        initialValues={toFormValues(transaction)} // starts filled in with the saved values
+        initialValues={toFormValues(transaction)}
         submitLabel="Save changes"
         onSubmit={handleSubmit}
       />

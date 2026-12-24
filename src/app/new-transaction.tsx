@@ -7,13 +7,12 @@ import { useTransactionsStore } from '@/store/transactions-store';
 import { emptyFormValues, fromFormValues } from '@/utils/transaction-form';
 import type { TransactionFormValues } from '@/utils/transaction-form';
 
-// MODAL: create a new transaction with the shared form.
 export default function NewTransactionScreen() {
   const theme = useTheme();
   const router = useRouter();
   const addTransaction = useTransactionsStore((state) => state.addTransaction);
 
-  // Close the modal. If it was opened directly (no history), go to the list instead.
+  // opened directly from a link: nothing to go back to
   function close() {
     if (router.canGoBack()) {
       router.back();
@@ -22,7 +21,6 @@ export default function NewTransactionScreen() {
     }
   }
 
-  // Called by the form with valid values: convert, save in the store, close.
   function handleSubmit(values: TransactionFormValues) {
     addTransaction(fromFormValues(values));
     close();
@@ -30,7 +28,6 @@ export default function NewTransactionScreen() {
 
   return (
     <>
-      {/* a modal has no back arrow, so we add a Cancel button on the left of its header */}
       <Stack.Screen
         options={{
           headerLeft: () => (

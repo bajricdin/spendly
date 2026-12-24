@@ -1,6 +1,5 @@
 import type { Transaction } from '@/types';
 
-// Sample data: what the app shows on its very first start.
 export const sampleTransactions: Transaction[] = [
   {
     id: '1',

@@ -7,11 +7,8 @@ import { useTheme } from '@/hooks/use-theme';
 import type { Category, Transaction } from '@/types';
 import { formatAmount } from '@/utils/format';
 
-// The type of a valid Ionicons icon name, e.g. 'bus-outline'.
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
-// One outline icon per category. Record<Category, IconName> means: every category
-// must have exactly one icon, so TypeScript complains if we forget one or misspell it.
 const CATEGORY_ICONS: Record<Category, IconName> = {
   Food: 'fast-food-outline',
   Transport: 'bus-outline',
@@ -22,35 +19,31 @@ const CATEGORY_ICONS: Record<Category, IconName> = {
   Other: 'ellipsis-horizontal',
 };
 
-// Props = the inputs this component receives from its parent.
 type TransactionCardProps = {
   transaction: Transaction;
-  style?: StyleProp<ViewStyle>; // optional: lets the screen set the card's width
-  onPress?: () => void; // optional: what happens when the card is tapped
-  onLongPress?: () => void; // optional: what happens when the card is held down
+  style?: StyleProp<ViewStyle>;
+  onPress?: () => void;
+  onLongPress?: () => void;
 };
 
-// Shows one transaction in the list. The whole card can be pressed.
 export default function TransactionCard({
   transaction,
   style,
   onPress,
   onLongPress,
 }: TransactionCardProps) {
-  const theme = useTheme(); // colours for light or dark mode
+  const theme = useTheme();
   const isIncome = transaction.type === 'income';
   const amountColor = isIncome ? theme.income : theme.expense;
 
   return (
     <Pressable
       onPress={onPress}
-      onLongPress={onLongPress} // hold the card for about half a second
-      // for screen readers (VoiceOver / TalkBack): what this is and what it does
+      onLongPress={onLongPress}
       accessibilityRole="button"
       accessibilityLabel={`${transaction.title}, ${transaction.category}, ${formatAmount(transaction)}`}
       accessibilityHint="Opens the transaction. Long press to delete."
-      android_ripple={{ color: theme.border }} // touch ripple effect on Android
-      // layout from styles, colours from the theme, "style" prop LAST so it wins
+      android_ripple={{ color: theme.border }}
       style={({ pressed }) => [
         styles.card,
         { backgroundColor: theme.card, borderColor: theme.border },
@@ -58,7 +51,6 @@ export default function TransactionCard({
         style,
       ]}
     >
-      {/* the icon box, with a small badge over its top-right corner */}
       <View style={[styles.icon, { backgroundColor: theme.background }]}>
         <Ionicons name={CATEGORY_ICONS[transaction.category]} size={22} color={theme.primary} />
         <Text style={[styles.badge, { backgroundColor: amountColor, color: theme.onPrimary }]}>
@@ -80,11 +72,9 @@ export default function TransactionCard({
   );
 }
 
-// Only LAYOUT here (sizes, spacing). No colours: those depend on the theme,
-// and useTheme() can only be called inside the component, not here.
 const styles = StyleSheet.create({
   card: {
-    flexDirection: 'row', // icon, info and amount side by side
+    flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.md,
     padding: Spacing.md,
@@ -100,7 +90,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   badge: {
-    position: 'absolute', // taken out of the normal layout and placed on top
+    position: 'absolute',
     top: -Spacing.xs,
     right: -Spacing.xs,
     minWidth: 18,
@@ -109,9 +99,9 @@ const styles = StyleSheet.create({
     fontSize: FontSize.small,
     fontWeight: 'bold',
     textAlign: 'center',
-    overflow: 'hidden', // needed on iOS for the rounded corners on Text
+    overflow: 'hidden',
   },
-  info: { flex: 1 }, // take all free space, pushing the amount to the right
+  info: { flex: 1 },
   title: { fontSize: FontSize.body, fontWeight: 'bold' },
   details: { marginTop: Spacing.xs, fontSize: FontSize.small },
   amount: { fontSize: FontSize.body, fontWeight: 'bold' },

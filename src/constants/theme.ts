@@ -1,26 +1,23 @@
-// The app's theme: every colour, spacing, font size and corner radius in one place.
-// Colours are named by their ROLE (what they are used for), not by how they look.
-
 export const Colors = {
   light: {
-    text: '#22302A', // dark charcoal-green
-    muted: '#5E6B63', // less important text: labels, dates
-    background: '#F7F5EF', // warm off-white
+    text: '#22302A',
+    muted: '#5E6B63',
+    background: '#F7F5EF',
     card: '#FFFFFF',
     border: '#E3DFD4',
-    primary: '#2F6B4F', // Spendly's main colour (forest green)
-    onPrimary: '#FFFFFF', // text drawn on top of the primary colour
+    primary: '#2F6B4F',
+    onPrimary: '#FFFFFF',
     income: '#2F6B4F',
     expense: '#B4463C',
-    danger: '#B4463C', // error messages and borders in forms
+    danger: '#B4463C',
   },
   dark: {
     text: '#ECEFEA',
     muted: '#9CA89F',
-    background: '#141A17', // very dark green-grey, not pure black
+    background: '#141A17',
     card: '#1E2622',
     border: '#2C3631',
-    primary: '#7BC49A', // lighter green so it stays readable on dark
+    primary: '#7BC49A',
     onPrimary: '#141A17',
     income: '#7BC49A',
     expense: '#E58A7F',
@@ -28,7 +25,6 @@ export const Colors = {
   },
 } as const;
 
-// "Theme" is the type of one set of colours, e.g. Colors.light.
 export type Theme = (typeof Colors)['light'];
 
 export const Spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 } as const;
