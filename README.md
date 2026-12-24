@@ -41,15 +41,14 @@ Only data that more than one screen needs is global. Everything else stays in th
 | State | Who needs it | Where it lives |
 |---|---|---|
 | Transactions | List, details, statistics, add and edit | Global store |
-| Loading status of the transactions | Every screen that shows transactions | Global store |
+| `hydrated` (has the saved data been read?) | Every screen that shows transactions | Global store |
 | Selected filter (All / Income / Expenses) | Only the list | Local `useState` in the list |
-| `refreshing` (pull to refresh) | Only the list | Local `useState` in the list |
 | Form values, `submitted`, `saving` | Only the form | Local `useState` in `TransactionForm` |
 | Light or dark mode | Every screen | The device, read with `useColorScheme` |
 
 Totals and the filtered list are not state: they are calculated from the transactions on every render.
 
-Each selector returns one value. A selector that returns an object, such as `(state) => ({ transactions: state.transactions, status: state.status })`, fails with "Maximum update depth exceeded", because it creates a new object every time, so the store always sees a change and renders again without end.
+Each selector returns one value. A selector that returns an object, such as `(state) => ({ transactions: state.transactions, hydrated: state.hydrated })`, fails with "Maximum update depth exceeded", because it creates a new object every time, so the store always sees a change and renders again without end.
 
 ## Saved on the device
 
@@ -67,12 +66,11 @@ There are no secrets in the app yet. A login token would go to SecureStore, beca
 
 ## Features
 
-- [x] List of transactions (mock data)
+- [x] List of transactions, with sample data on the first start
 - [x] Consistent styling with a light and dark theme
 - [x] Summary of income, expenses and balance
 - [x] Layout for phones and tablets (1, 2 or 3 columns)
-- [x] Transaction list with FlatList, loading, error and empty states
-- [x] Pull to refresh
+- [x] Transaction list with FlatList, loading and empty states
 - [x] Filter by income or expenses
 - [x] Delete a transaction with a long press
 - [x] Transaction details screen (opened from the list)
@@ -81,6 +79,7 @@ There are no secrets in the app yet. A login token would go to SecureStore, beca
 - [x] Spending by category and biggest expense
 - [x] Add and edit transactions with validation
 - [x] Global state with a Zustand store shared by all screens
+- [x] Data saved on the device (it survives a restart)
 - [ ] Monthly budget and statistics
 - [ ] Settings saved on the device (currency, budget)
 - [ ] Receipt photo from the gallery and haptic feedback
