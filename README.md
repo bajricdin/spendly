@@ -51,6 +51,20 @@ Totals and the filtered list are not state: they are calculated from the transac
 
 Each selector returns one value. A selector that returns an object, such as `(state) => ({ transactions: state.transactions, status: state.status })`, fails with "Maximum update depth exceeded", because it creates a new object every time, so the store always sees a change and renders again without end.
 
+## Saved on the device
+
+Saved with AsyncStorage, so it is still there after the app is closed: **the transactions**, because the user created them.
+
+| Not saved | Why |
+|---|---|
+| Totals, spending by category, biggest expense, filtered list | Derived: calculated again from the transactions |
+| Selected filter | Only for one screen, and it starts at "All" |
+| Form values, `submitted`, `saving` | Only matter while the form is open |
+| `hydrated` (has the saved data been read?) | Only describes this start of the app |
+| Light or dark mode | The phone already remembers it |
+
+There are no secrets in the app yet. A login token would go to SecureStore, because AsyncStorage is not encrypted.
+
 ## Features
 
 - [x] List of transactions (mock data)
